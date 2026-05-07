@@ -14,35 +14,58 @@ document.addEventListener('DOMContentLoaded', () => {
         const weightGram = parseFloat(document.getElementById('rocket-weight').value);
         const thrust = parseFloat(document.getElementById('motor-thrust').value);
         const burnTime = parseFloat(document.getElementById('burn-time').value);
+        const diameterMM = parseFloat(document.getElementById('rocket-diameter').value);
         const dragCoeff = parseFloat(document.getElementById('rocket-drag').value);
 
-        // Birim dönüşümleri (gram -> kg)
+        // Birim dönüşümleri
         const mass = weightGram / 1000;
+        const radiusM = (diameterMM / 2) / 1000;
+        const area = Math.PI * Math.pow(radiusM, 2);
         const g = 9.81;
+        const airDensity = 1.225; // kg/m^3 (Deniz seviyesi)
 
-        // Basitleştirilmiş Fizik Modeli
-        // 1. Yanma Evresi (Thrust Phase)
-        const netForce = thrust - (mass * g);
-        if (netForce <= 0) {
-            alert('İtki gücü ağırlıktan küçük! Roket havalanamaz.');
-            return;
+        // Simülasyon Değişkenleri
+        let altitude = 0;
+        let velocity = 0;
+        let time = 0;
+        let dt = 0.01; // Zaman adımı (10ms)
+        let maxSpeed = 0;
+        let totalFlightTime = 0;
+
+        // --- 1. Yanma Evresi (Thrust Phase) ---
+        while (time <= burnTime) {
+            const dragForce = 0.5 * airDensity * Math.pow(velocity, 2) * dragCoeff * area;
+            const netForce = thrust - (mass * g) - dragForce;
+            const acceleration = netForce / mass;
+
+            velocity += acceleration * dt;
+            altitude += velocity * dt;
+            time += dt;
+
+            if (velocity > maxSpeed) maxSpeed = velocity;
+            if (altitude < 0) { altitude = 0; break; }
         }
 
-        const acceleration = netForce / mass;
-        const velocityAtBurnout = acceleration * burnTime;
-        const altitudeAtBurnout = 0.5 * acceleration * Math.pow(burnTime, 2);
+        // --- 2. Serbest Çıkış Evresi (Coasting Phase) ---
+        while (velocity > 0) {
+            const dragForce = 0.5 * airDensity * Math.pow(velocity, 2) * dragCoeff * area;
+            const netForce = -(mass * g) - dragForce;
+            const acceleration = netForce / mass;
 
-        // 2. Serbest Çıkış Evresi (Coasting Phase)
-        // v^2 = u^2 + 2as => 0 = v_b^2 - 2gh => h = v_b^2 / 2g
-        const coastingAltitude = Math.pow(velocityAtBurnout, 2) / (2 * g);
-        
-        // Toplam Değerler
-        const maxAltitude = altitudeAtBurnout + coastingAltitude;
-        const maxSpeed = velocityAtBurnout;
-        
-        // Zaman hesaplama (Çıkış süresi + Yanma süresi)
-        const coastingTime = velocityAtBurnout / g;
-        const totalFlightTime = burnTime + coastingTime + (Math.sqrt(2 * maxAltitude / 1.5)); // + İniş (Tahmini parachute)
+            velocity += acceleration * dt;
+            altitude += velocity * dt;
+            time += dt;
+
+            if (velocity > maxSpeed) maxSpeed = velocity;
+        }
+
+        const maxAltitude = altitude;
+
+        // --- 3. İniş Evresi (Tahmini Parachute) ---
+        // Basit bir model: Paraşütle iniş hızı yaklaşık 5 m/s varsayalım
+        const descentSpeed = 5; 
+        const descentTime = maxAltitude / descentSpeed;
+        totalFlightTime = time + descentTime;
 
         // UI Güncelleme
         updateResults(maxAltitude, maxSpeed, totalFlightTime);
