@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Roket Kulübü | Uçuş Testi ve Analiz</title>
+    <meta name="description" content="Roket uçuş testleri, performans hesaplamaları ve devre analizi için profesyonel platform.">
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;800&family=Outfit:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="stars-container"></div>
+    
+    <header>
+        <nav>
+            <div class="logo">ROKET<span>KULÜBÜ</span></div>
+            <div class="status-badge">Sistem Hazır</div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero">
+            <div class="hero-content">
+                <h1>Gökyüzünü <span>Fethet</span></h1>
+                <p>Roketinizin performansını simüle edin, teknik verileri analiz edin ve sınırları zorlayın.</p>
+                <a href="#test-section" class="btn-primary">Testi Başlat</a>
+            </div>
+        </section>
+
+        <section id="test-section">
+            <div class="container">
+                <div class="grid">
+                    <!-- Giriş Parametreleri -->
+                    <div class="card glass-card animate-up">
+                        <h2><i class="icon-params"></i> Uçuş Parametreleri</h2>
+                        <form id="flight-form">
+                            <div class="input-group">
+                                <label for="rocket-weight">Roket Ağırlığı (gram)</label>
+                                <input type="number" id="rocket-weight" placeholder="Örn: 500" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="motor-thrust">Ortalama İtki (Newton)</label>
+                                <input type="number" id="motor-thrust" placeholder="Örn: 15" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="burn-time">Yanma Süresi (saniye)</label>
+                                <input type="number" id="burn-time" step="0.1" placeholder="Örn: 2.5" required>
+                            </div>
+                            <div class="input-group">
+                                <label for="rocket-drag">Sürtünme Katsayısı (Cd)</label>
+                                <input type="number" id="rocket-drag" step="0.01" value="0.75">
+                            </div>
+                            <button type="submit" class="btn-submit">Uçuşu Hesapla</button>
+                        </form>
+                    </div>
+
+                    <!-- Canlı Sonuçlar -->
+                    <div class="card glass-card animate-up" style="animation-delay: 0.1s;">
+                        <h2><i class="icon-results"></i> Analiz Sonuçları</h2>
+                        <div class="results-display">
+                            <div class="result-item">
+                                <span class="label">Maksimum İrtifa</span>
+                                <span class="value" id="res-altitude">0 <span>m</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Maksimum Hız</span>
+                                <span class="value" id="res-speed">0 <span>m/s</span></span>
+                            </div>
+                            <div class="result-item">
+                                <span class="label">Uçuş Süresi</span>
+                                <span class="value" id="res-duration">0 <span>sn</span></span>
+                            </div>
+                        </div>
+                        <div class="flight-graph-mini" id="flight-path">
+                            <!-- SVG veya Canvas ile uçuş yolu çizilecek -->
+                            <div class="rocket-icon-sim">🚀</div>
+                        </div>
+                    </div>
+
+                    <!-- Devre Fotoğrafı -->
+                    <div class="card glass-card animate-up full-width" style="animation-delay: 0.2s;">
+                        <h2><i class="icon-circuit"></i> Devre Tasarımı ve Belgeler</h2>
+                        <div class="upload-container" id="drop-zone">
+                            <input type="file" id="circuit-upload" hidden accept="image/*">
+                            <div class="upload-content" id="upload-content">
+                                <div class="upload-icon">📸</div>
+                                <p>Devre fotoğrafını sürükleyin veya <span>dosya seçin</span></p>
+                                <small>PNG, JPG (Maks. 5MB)</small>
+                            </div>
+                            <img id="circuit-preview" src="" alt="Devre Önizleme" style="display: none;">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Roket Kulübü - Gökyüzü Sınır Değildir.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
